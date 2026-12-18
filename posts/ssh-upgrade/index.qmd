@@ -24,9 +24,9 @@ broken. The news reports are many and in my view it serves to help hype up the n
 wonderful their snake oil is. But security *is* important and more objective and informed views from trusted sources
 abound.
 
--   The [Cryptography Incident Review Group](https://cirg.org/) released a [statement on lattice
+- The [Cryptography Incident Review Group](https://cirg.org/) released a [statement on lattice
     cryptography](https://cirg.org/statements/1/) findings.
--   [OpenSSH replaced ED25519 with ECDSA P-384 as the default
+- [OpenSSH replaced ED25519 with ECDSA P-384 as the default
     key](https://cybersecuritynews.com/openssh-ecdsa-p-384-default-key/)
 
 With this in mind I set about updating keys on my systems.
@@ -70,7 +70,6 @@ key types for the server (`rsa`, `ecdsa`, `mldsa44-ed25519` and `ed25519`).
 ssh-keygen -A
 ```
 
-
 ## Set `HostKey`
 
 In `/etc/sshd/sshd_config` restrict the `HostKeyAlgorithms` that are supported and select which `HostKey` is to be used,
@@ -84,7 +83,6 @@ HostKey /etc/ssh/ssh_host_ecdsa_key
 HostKey /etc/ssh/ssh_host_mldsa44_ed25519_key
 ```
 
-
 ## Set `KexAlgorithms`
 
 Explicitly set the Key Exchange Algorithm (`KexAlgorithms`)&hellip;
@@ -92,6 +90,7 @@ Explicitly set the Key Exchange Algorithm (`KexAlgorithms`)&hellip;
 ```conf
 KexAlgorithms mlkem768x25519-sha256
 ```
+
 This means that the server *only* uses this key, By default it will try using any supported as the following diff shows&hellip;
 
 ```diff
@@ -131,8 +130,6 @@ If your servers runs X and you don't need to have a graphical connection it make
 ```conf
 X11Forwarding false
 ```
-
-
 
 ### Disable Password Login
 
@@ -250,7 +247,6 @@ Host github
      PreferredAuthentications publickey
      IdentityFile ~/.ssh/id_ecdsa
 ```
-
 
 # Git
 
