@@ -27,7 +27,7 @@ jobs:
       - name: Install Quarto Extensions
         run: |
           quarto install --no-prompt extension jmbuhr/quarto-qrcode
-          quarto install --no-prompt extension mcanouil/quarto-elevator
+          # quarto install --no-prompt extension mcanouil/quarto-elevator
           quarto install --no-prompt extension davidwilby/openlinksinnewpage
           quarto install --no-prompt extension schochastics/academicons
 
